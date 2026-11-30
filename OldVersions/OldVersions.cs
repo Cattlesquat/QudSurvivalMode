@@ -11,11 +11,11 @@ using XRL.World.Parts;
 
 namespace OldVersions
 {
-    public static readonly string MOD_NAME = "{{psychalflesh|Survival Mode}}";
-
     [HasCallAfterGameLoaded]
     public class OldVersions : IPlayerPart
     {
+        public static readonly string MOD_NAME = "{{psychalflesh|Survival Mode}}";
+
         [CallAfterGameLoaded]
         public static void LoadGameCallback()
         {
@@ -26,6 +26,8 @@ namespace OldVersions
     [PlayerMutator]
     public class MyPlayerMutator : IPlayerMutator
     {
+        public static readonly string MOD_NAME = "{{psychalflesh|Survival Mode}}";
+
         public void mutate(GameObject player)
         {
             XRL.UI.Popup.ShowFail("The " + MOD_NAME + " mod presently only works on the Diaspora testing branch.");

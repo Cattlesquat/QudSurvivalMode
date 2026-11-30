@@ -81,7 +81,7 @@ namespace XRL.World
             if (E.Actor.IsPlayer() && (E.Target != null))
             {
                 // Matching mostly to how the target cons to the player, instead of base-game's opaquely-slightly-different-from-that system.
-                // If we ever brought some of this into the game, I'd actually work code some of the code for this into DifficultyEvaluation itself to avoid code duplication.
+                // If we ever brought some of this into the game, I'd actually work some of the code for this into DifficultyEvaluation itself to avoid code duplication.
                 int PlayerLevel = E.Actor.Stat("Level");
                 int TargetLevel = E.Target.Stat("Level");
                 string TargetRole = E.Target.IsPlayer() ? "Player" : E.Target.GetPropertyOrTag("Role");
@@ -139,7 +139,7 @@ namespace XRL.World
                 if (E.Object.WantEvent(GetIntrinsicValueEvent.ID, GetIntrinsicValueEvent.CascadeLevel))
                 {
                     GetIntrinsicValueEvent IV = GetIntrinsicValueEvent.FromPool(E.Object, ValueEach);
-                    HandleEvent(IV);
+                    E.Object.HandleEvent(IV);
                     ValueEach = IV.Value;
                 }
                 
@@ -254,14 +254,13 @@ namespace XRL.World
                 Popup.ShowBlock(
                     "Welcome to {{psychalflesh|Survival Mode}}! Caves of Qud just got ... harder!\n" +
                     "* Everything has weight! No more weight freebies...\n" +
-                    "* Much lower starting faction levels, including with certain key factions\n" +
-                    "* Water rituals: companions cost more, secrets give you less\n" +
-                    "* Fewer XP for turning in books\n" +
-                    "* Fewer XP from defeating lower leveled enemies\n" +
+                    "* Factions: lower starting levels, companions cost more, secrets give less\n" +
+                    "* Fewer XP for turning in books & from defeating underleveled enemies\n" +
                     "* Love Injectors render target temporarily friendly but NOT a companion\n" +
-                    "* Cloned merchants don't get restocking inventories (Sorry, clone-of-Tilli!)\n" +
+                    "* Cloned merchants don't get restocking inventories (Sorry, clone-of-Tilli)\n" +
                     "* Permanent body-swapping increases Psychic Glimmer\n" + 
-                    "* Identifying artifacts is much trickier!\n",
+                    "* Identifying artifacts is much trickier\n" +
+                    "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n",
                     Title: "{{psychalflesh|Survival Mode 1.0}}"
                 );
             }
