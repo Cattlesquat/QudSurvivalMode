@@ -18,6 +18,9 @@ using UnityEngine;
 
 namespace XRL.World
 {
+    /// <summary>
+    /// Main GameSystem for Survival Mode
+    /// </summary>
     [Serializable]
     public class MODSurvivalModeSystem : IGameSystem
     {
@@ -29,6 +32,9 @@ namespace XRL.World
             Registrar.Register(GetIntrinsicWeightEvent.ID);
             Registrar.Register(TinkeringVendorCostEvent.ID);
             Registrar.Register(EffectAppliedEvent.ID);
+            Registrar.Register(GetLostChanceEvent.ID);
+            Registrar.Register(GetReorientChanceEvent.ID);
+            Registrar.Register(GetFlightFailCooldownEvent.ID);
         }
 
         /// <summary>
@@ -152,6 +158,37 @@ namespace XRL.World
                     E.Effect.Object.ApplyEffect(fx);
                 }
             }
+            return base.HandleEvent(E);
+        }
+
+        public override bool HandleEvent(GetLostChanceEvent E)
+        {
+            if ((E.Actor != null) && E.Actor.IsPlayer())
+            {
+                E.LostChance = E.LostChance * 2; // Doubles chance of getting lost
+                E.FlightBonus = E.FlightBonus / 2; // Halves improvement from wings
+            }
+
+            return base.HandleEvent(E);
+        }
+        
+        public override bool HandleEvent(GetReorientChanceEvent E)
+        {
+            if (E.Object.IsPlayer())
+            {
+                E.Chance = E.Object.HasSkill("Survival") ? 5 : 2; // MUCH less likely to recover from being lost
+            }
+
+            return base.HandleEvent(E);
+        }
+
+        public override bool HandleEvent(GetFlightFailCooldownEvent E)
+        {
+            if ((E.Object != null) && (E.Object.IsPlayer() || E.Object.IsPlayerLed()))
+            {
+                E.Cooldown += Math.Max(0, 20 - E.FlightSource.FlightLevel) * 2; // Longer flight ability cooldown when fall out of the sky
+            }
+
             return base.HandleEvent(E);
         }
         

@@ -6,6 +6,10 @@ using UnityEngine;
 
 namespace XRL.World.Effects
 {
+    /// <summary>
+    /// Helper-effect to limit the power of love injectors: target is no longer added
+    /// as a companion, and is instead merely "friendly" (can chat/ritual them even if faction notionally hostile)
+    /// </summary>
     [Serializable]
     public class LoveLimits : Effect
     {
@@ -89,7 +93,10 @@ namespace XRL.World.Effects
             }
             return base.HandleEvent(E);
         }
-        
+
+        /// <summary>
+        /// If player or a companion attacks, then the spell breaks 
+        /// </summary>
         public void Reconsider()
         {
             if (Object.IsVisible())

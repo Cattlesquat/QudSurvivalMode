@@ -14,7 +14,7 @@ using static XRL.Language.Strings;
 namespace XRL.World.Parts
 {
 	/// <summary>
-	/// Undergoing metempsychosis increases glimmer 
+	/// Undergoing metempsychosis (permanent body swapping) increases glimmer 
 	/// </summary>
 	[Serializable]
 	public class DominationGlimmers : IPart
