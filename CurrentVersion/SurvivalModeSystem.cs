@@ -157,6 +157,13 @@ namespace XRL.World
                     var fx = new LoveLimits();
                     E.Effect.Object.ApplyEffect(fx);
                 }
+            } else if (E.Effect is Dominated Dominated)
+            {
+                if ((Dominated.Dominator != null) && Dominated.Dominator.IsPlayer())
+                {
+                    var fx = new DominationLimits();
+                    E.Effect.Object.ApplyEffect(fx);
+                }
             }
             return base.HandleEvent(E);
         }
@@ -174,9 +181,9 @@ namespace XRL.World
         
         public override bool HandleEvent(GetReorientChanceEvent E)
         {
-            if (E.Object.IsPlayer())
+            if (E.Actor.IsPlayer())
             {
-                E.Chance = E.Object.HasSkill("Survival") ? 5 : 2; // MUCH less likely to recover from being lost
+                E.Chance = E.Actor.HasSkill("Survival") ? 5 : 2; // MUCH less likely to recover from being lost
             }
 
             return base.HandleEvent(E);
