@@ -11,7 +11,7 @@ namespace XRL.World.Effects
     /// as a companion, and is instead merely "friendly" (can chat/ritual them even if faction notionally hostile)
     /// </summary>
     [Serializable]
-    public class LoveLimits : Effect
+    public class MODLoveLimits : IScribedEffect
     {
         public override int GetEffectType()
         {

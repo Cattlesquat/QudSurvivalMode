@@ -19,7 +19,7 @@ namespace XRL.World.Parts
     /// <summary>
     /// When a merchant gets cloned, remove the "restocking inventory" part -- eliminates the ability to create unlimited numbers of high level merchants without risk
     /// </summary>
-    public class NoClonedMerchants : IPart
+    public class MODNoClonedMerchants : IScribedPart
     {
         public override bool WantEvent(int ID, int cascade)
         {

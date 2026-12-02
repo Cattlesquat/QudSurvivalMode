@@ -19,8 +19,11 @@ namespace XRL.World.Parts
 	/// Examining artifacts much harder
 	/// </summary>
 	[Serializable]
-	public class SurvivalModePart  : IPart
+	public class MODSurvivalModePart : IScribedPart
 	{
+		public int MuadDib = 0;      // # times player has restored prior game state using precognition
+		public int LastMuadDib = 0; 
+
 		public override bool WantEvent(int ID, int cascade)
 		{
 			return
@@ -29,7 +32,9 @@ namespace XRL.World.Parts
 				|| ID == GetWaterRitualCostEvent.ID
 				|| ID == TinkeringIdentifyEvent.ID
 				|| ID == ModifyBitCostEvent.ID
-                || ID == TinkeringModifyRechargeCostEvent.ID;
+                || ID == TinkeringModifyRechargeCostEvent.ID
+				|| ID == AfterPrecognitionRestoreEvent.ID
+                || ID == GetPsychicGlimmerEvent.ID;
 		}
 		
 		/// <summary>
@@ -100,7 +105,7 @@ namespace XRL.World.Parts
 					{
 						// If it's our very first try and we didn't break it, give a little clue about 
                         // how hard this is going to be. (A chance to reassess, since otherwise the player
-                        // really has nothing to go on about whether continuing to try is a good idea) 
+                        // really has nothing else to go on about whether continuing to try is a good idea) 
 						if (E.Complexity <= 3)
 						{
 							XRL.UI.Popup.Show("Well it's not the most complicated thing you've ever run across, let's see how this goes.");
@@ -201,14 +206,33 @@ namespace XRL.World.Parts
             E.RechargeValue = 1;
             return base.HandleEvent(E);
         }
+
+		public override bool HandleEvent(AfterPrecognitionRestoreEvent E)
+		{
+			MuadDib++;
+			Popup.Show("{{K|Your psyche flares briefly as you dissolve your vision. Not all of the resulting glimmer fades.}}");
+            if (The.Player != null) GlimmerChangeEvent.Send(The.Player);
+
+			return base.HandleEvent(E);
+		}
+
+		public override bool HandleEvent(GetPsychicGlimmerEvent E)
+		{
+            for (int Usul = 0; Usul < MuadDib; Usul++) {
+				E.Level += (Usul + 4) / 4;  // 1 2 3 4 6 8 10 12 15 18 21 24 28 32 36 40 ...
+			}
+			return base.HandleEvent(E);
+		}
 	}
 
+    /* ... doing this in SurvivalModeSystem now
 	[PlayerMutator]
 	public class SurvivalModePart_PlayerMutator : IPlayerMutator
-	{
+	{		
 		// Adds our part for new games
 		public void mutate(GameObject Player)
-		{ 
+		{
+			//The.Game.RequireSystem<MODSurvivalModeSystem>().Startup(); 
 			Player.RequirePart<SurvivalModePart>();
 		}
 	}
@@ -219,8 +243,10 @@ namespace XRL.World.Parts
 		[CallAfterGameLoaded]
 		public static void LoadGameCallback()
 		{
+			//The.Game.RequireSystem<MODSurvivalModeSystem>().Startup();
 			// Called whenever loading a save game -- retrofit our system into play
 			The.Player.RequirePart<SurvivalModePart>();
 		}
 	}
+    */
 }

@@ -22,7 +22,7 @@ namespace XRL.World
     /// Main GameSystem for Survival Mode
     /// </summary>
     [Serializable]
-    public class MODSurvivalModeSystem : IGameSystem
+    public class MODSurvivalModeSystem : IScribedSystem
     {
         public bool FirstBootup = true;
         public override void Register(XRLGame Game, IEventRegistrar Registrar)
@@ -147,27 +147,7 @@ namespace XRL.World
             }
             return base.HandleEvent(E);
         }
-
-        public override bool HandleEvent(EffectAppliedEvent E)
-        {
-            if (E.Effect is Lovesick Lovesick)
-            {
-                if (Lovesick.Beauty.ID == The.Player.ID)
-                {
-                    var fx = new LoveLimits();
-                    E.Effect.Object.ApplyEffect(fx);
-                }
-            } else if (E.Effect is Dominated Dominated)
-            {
-                if ((Dominated.Dominator != null) && Dominated.Dominator.IsPlayer())
-                {
-                    var fx = new DominationLimits();
-                    E.Effect.Object.ApplyEffect(fx);
-                }
-            }
-            return base.HandleEvent(E);
-        }
-
+        
         public override bool HandleEvent(GetLostChanceEvent E)
         {
             if ((E.Actor != null) && E.Actor.IsPlayer())
@@ -199,6 +179,26 @@ namespace XRL.World
             return base.HandleEvent(E);
         }
         
+        public override bool HandleEvent(EffectAppliedEvent E)
+        {
+            if (E.Effect is Lovesick Lovesick)
+            {
+                if (Lovesick.Beauty.ID == The.Player.ID)
+                {
+                    var fx = new MODLoveLimits();
+                    E.Effect.Object.ApplyEffect(fx);
+                }
+            } else if (E.Effect is Dominated Dominated)
+            {
+                if ((Dominated.Dominator != null) && Dominated.Dominator.IsPlayer())
+                {
+                    var fx = new MODDominationLimits();
+                    E.Effect.Object.ApplyEffect(fx);
+                }
+            }
+            return base.HandleEvent(E);
+        }
+        
         public void Startup()
         {
             //foreach (var recipe in TinkerData.TinkerRecipes) {
@@ -206,10 +206,11 @@ namespace XRL.World
             //    recipe.LiquidsRequired[LiquidID.Water] = 1;
             //    recipe.LiquidsRequired[LiquidID.Acid]  = 30;
             //}
-
+            
             if (FirstBootup)
             {
                 FirstBootup = false;
+                The.Player.RequirePart<MODSurvivalModePopup>();
 
                 The.Game.PlayerReputation.Modify("YdFreehold", -600, Silent: true);
                 The.Game.PlayerReputation.Modify("Ezra", -475, Silent: true);
@@ -257,23 +258,45 @@ namespace XRL.World
                 The.Game.PlayerReputation.Modify("SultanCult3", -200, Silent: true);
                 The.Game.PlayerReputation.Modify("SultanCult4", -200, Silent: true);
                 The.Game.PlayerReputation.Modify("SultanCult5", -200, Silent: true);
-                
-                Popup.ShowBlock(
-                    "Welcome to {{psychalflesh|Survival Mode}}! Caves of Qud just got ... harder!\n" +
-                    "* Everything has weight! No more weight freebies...\n" +
-                    "* Factions: lower starting levels, companions cost more, secrets give less\n" +
-                    "* Fewer XP for turning in books & from defeating underleveled enemies\n" +
-                    "* Love Injectors render target temporarily friendly but NOT a companion\n" +
-                    "* Cloned merchants don't get restocking inventories (Sorry, clone-of-Tilli)\n" +
-                    "* Permanent body-swapping increases Psychic Glimmer\n" + 
-                    "* Identifying artifacts is much trickier\n" +
-                    "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n",
-                    Title: "{{psychalflesh|Survival Mode 1.0}}"
-                );
             }
+            //else
+            //{
+            //    var Part = The.Player.GetPart<MODSurvivalModePart>();
+            //    Popup.Show("Welcome to {{psychalflesh|Survival Mode}}! Caves of Qud just got ... harder! " + Part.MuadDib);
+            //}
         }
     }
 
+
+    public class MODSurvivalModePopup : IPart
+    {
+        public override bool WantEvent(int ID, int cascade)
+        {
+            return
+                base.WantEvent(ID, cascade)
+                || ID == BeforeTakeActionEvent.ID;
+        }
+
+        public override bool HandleEvent(BeforeTakeActionEvent E)
+        {
+            Popup.ShowBlock(
+                "Welcome to {{psychalflesh|Survival Mode}}! Caves of Qud just got ... harder!\n" +
+                "* Everything has weight! No more weight freebies...\n" +
+                "* Factions: lower starting levels, companions cost more, secrets give less\n" +
+                "* Fewer XP for turning in books and from defeating underleveled enemies\n" +
+                "* Love Injectors render target temporarily friendly but NOT a companion\n" +
+                "* Cloned merchants don't get restocking inventories (Sorry, clone-of-Tilli)\n" +
+                "* Domination has range limits, and permanent body-swapping increases Psychic Glimmer\n" +
+                "* Precognition works, but returning to the start of your vision increases Psychic Glimmer\n" +
+                "* Identifying artifacts is much trickier\n" +
+                "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n",
+                Title: "{{psychalflesh|Survival Mode 1.0}}"
+            );
+
+            ParentObject.RemovePart(this);
+            return base.HandleEvent(E);
+        }
+    }
 
     /// <summary>
     /// This badboy just bootstraps the system into the game
@@ -288,6 +311,7 @@ namespace XRL.World
             if (Game != null)
             {
                 Game.RequireSystem<MODSurvivalModeSystem>().Startup();
+                The.Player.RequirePart<MODSurvivalModePart>();
             }
         }
     }
