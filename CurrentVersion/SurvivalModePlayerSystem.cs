@@ -19,24 +19,20 @@ namespace XRL.World.Parts
 	/// Examining artifacts much harder
 	/// </summary>
 	[Serializable]
-	public class MODSurvivalModePart : IPart
+	public class MODSurvivalModePlayerSystem : IPlayerSystem
 	{
 		public int MuadDib = 0;      // # times player has restored prior game state using precognition
-		public int LastMuadDib = 0; 
 
-		public override bool WantEvent(int ID, int cascade)
-		{
-			return
-				base.WantEvent(ID, cascade)
-				|| ID == GetWaterRitualSellSecretBehaviorEvent.ID
-				|| ID == GetWaterRitualCostEvent.ID
-				|| ID == TinkeringIdentifyEvent.ID
-				|| ID == ModifyBitCostEvent.ID
-                || ID == TinkeringModifyRechargeCostEvent.ID
-				|| ID == AfterPrecognitionRestoreEvent.ID
-                || ID == GetPsychicGlimmerEvent.ID
-                || ID == AfterForcefieldCreatedEvent.ID
-				|| ID == GetHostilesNearbyForRecoilerEvent.ID;
+		public override void Register(XRLGame Game, IEventRegistrar Registrar) {
+			Registrar.Register(GetWaterRitualSellSecretBehaviorEvent.ID);
+			Registrar.Register(GetWaterRitualCostEvent.ID);
+			Registrar.Register(TinkeringIdentifyEvent.ID);
+			Registrar.Register(ModifyBitCostEvent.ID);
+			Registrar.Register(TinkeringModifyRechargeCostEvent.ID);
+			Registrar.Register(AfterPrecognitionRestoreEvent.ID);
+			Registrar.Register(GetPsychicGlimmerEvent.ID);
+			Registrar.Register(AfterForcefieldCreatedEvent.ID);
+			Registrar.Register(GetHostilesNearbyForRecoilerEvent.ID);
 		}
 		
 		/// <summary>

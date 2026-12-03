@@ -9,6 +9,7 @@ using XRL;
 using XRL.Core;
 using XRL.UI;
 using XRL.UI.Framework;
+using XRL.World;
 using XRL.World.Capabilities;
 using XRL.World.Parts;
 using XRL.World.Tinkering;
@@ -264,15 +265,16 @@ namespace XRL.World
             if (FirstBootup)
             {
                 FirstBootup = false;
-                
-                The.Player?.RequirePart<MODSurvivalModePart>();
+
+                The.Game.RequireSystem<MODSurvivalModePlayerSystem>();
+                The.Game.RequireSystem<MODDominationGlimmers>();
                 The.Player?.RequirePart<MODSurvivalModePopup>();
 
                 if (XRLCore.Core.Game.Turns != 0)
                 {
                     // If we're patching an already-in-progress game, add the patcher. If we started from turn 0,
                     // then our XML merges "took" and the patcher doesn't need to ride along for the whole game.
-                    The.Player?.RequirePart<MODSurvivalModePatcher>()?.Startup();
+                    The.Game.RequireSystem<MODSurvivalModePatcher>().Startup();
                 }
 
                 AdjustStartingFactionLevels();
@@ -283,21 +285,24 @@ namespace XRL.World
     /// <summary>
     /// Patches parts into objects in "already in progress saves" that might not have gotten them from our XML merges
     /// </summary>
-    public class MODSurvivalModePatcher : IPart
+    public class MODSurvivalModePatcher : IPlayerSystem
     {
-        public override bool WantEvent(int ID, int cascade)
+
+        public override void Register(XRLGame Game, IEventRegistrar Registrar)
         {
-            return
-                base.WantEvent(ID, cascade) ||
-                ID == ZoneActivatedEvent.ID
-                ;
+            Registrar.Register(ZoneActivatedEvent.ID);
+        }
+
+        public void Startup()
+        {
+            
         }
 
         public override bool HandleEvent(ZoneActivatedEvent E)
         {
             foreach (var Object in E.Zone.GetObjects())
             {
-                PatchObject(var);
+                PatchObject(Object);
             }
             return base.HandleEvent(E);
         }

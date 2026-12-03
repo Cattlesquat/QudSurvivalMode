@@ -17,15 +17,13 @@ namespace XRL.World.Parts
 	/// Undergoing metempsychosis (permanent body swapping) increases glimmer 
 	/// </summary>
 	[Serializable]
-	public class MODDominationGlimmers : IPart
+	public class MODDominationGlimmers : IPlayerSystem
 	{
 		public int LastMetempsychosisCount = 0;
-		
-		public override bool WantEvent(int ID, int cascade)
+
+		public override void Register(XRLGame Game, IEventRegistrar Registrar)
 		{
-			return
-				base.WantEvent(ID, cascade)
-				|| ID == GetPsychicGlimmerEvent.ID;
+			Registrar.Register(GetPsychicGlimmerEvent.ID);
 		}
 		
 		public override bool HandleEvent(GetPsychicGlimmerEvent E)
@@ -43,28 +41,6 @@ namespace XRL.World.Parts
             }
 
 			return base.HandleEvent(E);
-		}
-	}
-
-
-	[PlayerMutator]
-	public class DominationGlimmers_PlayerMutator : IPlayerMutator
-	{
-		// Adds our part for new games
-		public void mutate(GameObject Player)
-		{ 
-			Player.RequirePart<MODDominationGlimmers>();
-		}
-	}
-	
-	[HasCallAfterGameLoaded]
-	public class DominationGlimmers_LoadGameHandler
-	{
-		[CallAfterGameLoaded]
-		public static void LoadGameCallback()
-		{
-			// Called whenever loading a save game -- retrofit our system into play
-			The.Player.RequirePart<MODDominationGlimmers>();
 		}
 	}
 }
