@@ -287,7 +287,6 @@ namespace XRL.World
     /// </summary>
     public class MODSurvivalModePatcher : IPlayerSystem
     {
-
         public override void Register(XRLGame Game, IEventRegistrar Registrar)
         {
             Registrar.Register(ZoneActivatedEvent.ID);
@@ -295,16 +294,24 @@ namespace XRL.World
 
         public void Startup()
         {
-            
+            if (The.ZoneManager != null)
+            {
+                PatchZone(The.ZoneManager.ActiveZone);
+            }
         }
 
         public override bool HandleEvent(ZoneActivatedEvent E)
         {
-            foreach (var Object in E.Zone.GetObjects())
+            PatchZone(E.Zone);
+            return base.HandleEvent(E);
+        }
+
+        public void PatchZone(Zone Zone)
+        {
+            foreach (var Object in Zone.GetObjects())
             {
                 PatchObject(Object);
             }
-            return base.HandleEvent(E);
         }
 
         /// <summary>
