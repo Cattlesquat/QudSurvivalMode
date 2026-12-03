@@ -19,7 +19,7 @@ namespace XRL.World.Parts
 	/// Examining artifacts much harder
 	/// </summary>
 	[Serializable]
-	public class MODSurvivalModePart : IScribedPart
+	public class MODSurvivalModePart : IPart
 	{
 		public int MuadDib = 0;      // # times player has restored prior game state using precognition
 		public int LastMuadDib = 0; 

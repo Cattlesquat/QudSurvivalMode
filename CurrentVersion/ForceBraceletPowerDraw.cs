@@ -20,7 +20,7 @@ namespace XRL.World.Parts
     /// Force bracelets draw more and more power the longer they are on 
     /// </summary>
     [Serializable]
-    public class MODForceBraceletPowerDraw : IScribedPart
+    public class MODForceBraceletPowerDraw : IPart
     {
         public int TurnsInUse = 0;
         public bool UsedThisTurn = false;

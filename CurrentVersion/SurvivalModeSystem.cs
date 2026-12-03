@@ -22,7 +22,7 @@ namespace XRL.World
     /// Main GameSystem for Survival Mode
     /// </summary>
     [Serializable]
-    public class MODSurvivalModeSystem : IScribedSystem
+    public class MODSurvivalModeSystem : IGameSystem
     {
         public bool FirstBootup = true;
 
@@ -265,14 +265,14 @@ namespace XRL.World
             {
                 FirstBootup = false;
                 
-                The.Player.RequirePart<MODSurvivalModePart>();
-                The.Player.RequirePart<MODSurvivalModePopup>();
+                The.Player?.RequirePart<MODSurvivalModePart>();
+                The.Player?.RequirePart<MODSurvivalModePopup>();
 
                 if (XRLCore.Core.Game.Turns != 0)
                 {
                     // If we're patching an already-in-progress game, add the patcher. If we started from turn 0,
                     // then our XML merges "took" and the patcher doesn't need to ride along for the whole game.
-                    The.Player.RequirePart<MODSurvivalModePatcher>();
+                    The.Player?.RequirePart<MODSurvivalModePatcher>()?.Startup();
                 }
 
                 AdjustStartingFactionLevels();
@@ -288,13 +288,55 @@ namespace XRL.World
         public override bool WantEvent(int ID, int cascade)
         {
             return
-                base.WantEvent(ID, cascade)
+                base.WantEvent(ID, cascade) ||
+                ID == ZoneActivatedEvent.ID
                 ;
+        }
+
+        public override bool HandleEvent(ZoneActivatedEvent E)
+        {
+            foreach (var Object in E.Zone.GetObjects())
+            {
+                PatchObject(var);
+            }
+            return base.HandleEvent(E);
+        }
+
+        /// <summary>
+        /// Add our needed parts to relevant objects, recursing through inventories & equipment on creatures. 
+        /// </summary>
+        public void PatchObject(GameObject Object)
+        {
+            if ((Object.Blueprint == "Force Bracelet") || Object.GetBlueprint().InheritsFrom("Force Bracelet"))
+            {
+                Object.RequirePart<MODForceBraceletPowerDraw>();
+            }
+
+            if (Object.GetBlueprint().InheritsFrom("Creature"))
+            {
+                Object.RequirePart<MODNoClonedMerchants>();
+            }
+            
+            if (Object.Inventory != null)
+            {
+                foreach (var Item in Object.Inventory.GetObjects())
+                {
+                    PatchObject(Item);
+                }
+            }
+
+            if (Object.Body != null)
+            {
+                foreach (var Equipped in Object.Body.GetEquippedObjects())
+                {
+                    PatchObject(Equipped);
+                }
+            }
         }
     }
 
     /// <summary>
-    /// Welcome message, one time ever.
+    /// Welcome message, shown one time ever. Just has to be after it's okay to show popups, since it's "usually" done at very start of game.
     /// </summary>
     public class MODSurvivalModePopup : IPart
     {

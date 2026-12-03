@@ -12,7 +12,7 @@ namespace XRL.World.Effects
     /// </summary>
     [Serializable]
     [Unreplicable]
-    public class MODDominationLimits : IScribedEffect
+    public class MODDominationLimits : IEffect
     {
         public GameObject Dominator;
         public bool WarnedHoriz = false;

@@ -17,7 +17,7 @@ namespace XRL.World.Parts
 	/// Undergoing metempsychosis (permanent body swapping) increases glimmer 
 	/// </summary>
 	[Serializable]
-	public class MODDominationGlimmers : IScribedPart
+	public class MODDominationGlimmers : IPart
 	{
 		public int LastMetempsychosisCount = 0;
 		
