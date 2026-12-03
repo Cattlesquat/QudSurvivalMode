@@ -25,6 +25,7 @@ namespace XRL.World
     public class MODSurvivalModeSystem : IScribedSystem
     {
         public bool FirstBootup = true;
+
         public override void Register(XRLGame Game, IEventRegistrar Registrar)
         {
             Registrar.Register(ScaleXPEvent.ID);
@@ -179,6 +180,9 @@ namespace XRL.World
             return base.HandleEvent(E);
         }
         
+        /// <summary>
+        /// Adds some ridealongs to certain effects
+        /// </summary>
         public override bool HandleEvent(EffectAppliedEvent E)
         {
             if (E.Effect is Lovesick Lovesick)
@@ -198,6 +202,56 @@ namespace XRL.World
             }
             return base.HandleEvent(E);
         }
+
+        public void AdjustStartingFactionLevels()
+        {
+            The.Game.PlayerReputation.Modify("YdFreehold", -600, Silent: true);
+            The.Game.PlayerReputation.Modify("Ezra", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Chavvah", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Kyakukya", -175, Silent: true);
+
+            The.Game.PlayerReputation.Modify("Newly Sentient Beings", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Dromad", -125, Silent: true);
+            
+            The.Game.PlayerReputation.Modify("Entropic", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Worms", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Oozes", -550, Silent: true);
+            The.Game.PlayerReputation.Modify("Robots", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Insects", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Winged Mammals", -300, Silent: true);
+            The.Game.PlayerReputation.Modify("Apes", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Birds", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Fish", -200, Silent: true);
+            The.Game.PlayerReputation.Modify("Goatfolk", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Hermits", -125, Silent: true);
+            The.Game.PlayerReputation.Modify("Frogs", -200, Silent: true);
+            The.Game.PlayerReputation.Modify("Svardym", -475, Silent: true);
+            The.Game.PlayerReputation.Modify("Naphtaali", -50, Silent: true);
+            The.Game.PlayerReputation.Modify("Strangers", -150, Silent: true);
+            The.Game.PlayerReputation.Modify("Pariahs", -100, Silent: true);
+            The.Game.PlayerReputation.Modify("Mopango", -100, Silent: true);
+            The.Game.PlayerReputation.Modify("Barathrumites", -150, Silent: true);
+            The.Game.PlayerReputation.Modify("Consortium", -110, Silent: true);
+            The.Game.PlayerReputation.Modify("Templar", -100, Silent: true);
+            The.Game.PlayerReputation.Modify("Mechanimists", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Gyre Wights", -250, Silent: true);
+            The.Game.PlayerReputation.Modify("Seekers", -250, Silent: true);
+            The.Game.PlayerReputation.Modify("Flowers", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Roots", -150, Silent: true);
+            The.Game.PlayerReputation.Modify("Fungi", -250, Silent: true);
+            The.Game.PlayerReputation.Modify("Vines", -250, Silent: true);
+            The.Game.PlayerReputation.Modify("Urchins", -250, Silent: true);
+            The.Game.PlayerReputation.Modify("Succulents", -175, Silent: true);
+            The.Game.PlayerReputation.Modify("Trees", -300, Silent: true);
+            The.Game.PlayerReputation.Modify("Merchants", -150, Silent: true);
+            The.Game.PlayerReputation.Modify("Farmers", -300, Silent: true);
+            The.Game.PlayerReputation.Modify("Daughters", -150, Silent: true);
+            The.Game.PlayerReputation.Modify("SultanCult1", -200, Silent: true);
+            The.Game.PlayerReputation.Modify("SultanCult2", -200, Silent: true);
+            The.Game.PlayerReputation.Modify("SultanCult3", -200, Silent: true);
+            The.Game.PlayerReputation.Modify("SultanCult4", -200, Silent: true);
+            The.Game.PlayerReputation.Modify("SultanCult5", -200, Silent: true);
+        }
         
         public void Startup()
         {
@@ -210,64 +264,38 @@ namespace XRL.World
             if (FirstBootup)
             {
                 FirstBootup = false;
+                
+                The.Player.RequirePart<MODSurvivalModePart>();
                 The.Player.RequirePart<MODSurvivalModePopup>();
 
-                The.Game.PlayerReputation.Modify("YdFreehold", -600, Silent: true);
-                The.Game.PlayerReputation.Modify("Ezra", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Chavvah", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Kyakukya", -175, Silent: true);
+                if (XRLCore.Core.Game.Turns != 0)
+                {
+                    // If we're patching an already-in-progress game, add the patcher. If we started from turn 0,
+                    // then our XML merges "took" and the patcher doesn't need to ride along for the whole game.
+                    The.Player.RequirePart<MODSurvivalModePatcher>();
+                }
 
-                The.Game.PlayerReputation.Modify("Newly Sentient Beings", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Dromad", -125, Silent: true);
-                
-                The.Game.PlayerReputation.Modify("Entropic", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Worms", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Oozes", -550, Silent: true);
-                The.Game.PlayerReputation.Modify("Robots", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Insects", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Winged Mammals", -300, Silent: true);
-                The.Game.PlayerReputation.Modify("Apes", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Birds", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Fish", -200, Silent: true);
-                The.Game.PlayerReputation.Modify("Goatfolk", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Hermits", -125, Silent: true);
-                The.Game.PlayerReputation.Modify("Frogs", -200, Silent: true);
-                The.Game.PlayerReputation.Modify("Svardym", -475, Silent: true);
-                The.Game.PlayerReputation.Modify("Naphtaali", -50, Silent: true);
-                The.Game.PlayerReputation.Modify("Strangers", -150, Silent: true);
-                The.Game.PlayerReputation.Modify("Pariahs", -100, Silent: true);
-                The.Game.PlayerReputation.Modify("Mopango", -100, Silent: true);
-                The.Game.PlayerReputation.Modify("Barathrumites", -150, Silent: true);
-                The.Game.PlayerReputation.Modify("Consortium", -110, Silent: true);
-                The.Game.PlayerReputation.Modify("Templar", -100, Silent: true);
-                The.Game.PlayerReputation.Modify("Mechanimists", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Gyre Wights", -250, Silent: true);
-                The.Game.PlayerReputation.Modify("Seekers", -250, Silent: true);
-                The.Game.PlayerReputation.Modify("Flowers", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Roots", -150, Silent: true);
-                The.Game.PlayerReputation.Modify("Fungi", -250, Silent: true);
-                The.Game.PlayerReputation.Modify("Vines", -250, Silent: true);
-                The.Game.PlayerReputation.Modify("Urchins", -250, Silent: true);
-                The.Game.PlayerReputation.Modify("Succulents", -175, Silent: true);
-                The.Game.PlayerReputation.Modify("Trees", -300, Silent: true);
-                The.Game.PlayerReputation.Modify("Merchants", -150, Silent: true);
-                The.Game.PlayerReputation.Modify("Farmers", -300, Silent: true);
-                The.Game.PlayerReputation.Modify("Daughters", -150, Silent: true);
-                The.Game.PlayerReputation.Modify("SultanCult1", -200, Silent: true);
-                The.Game.PlayerReputation.Modify("SultanCult2", -200, Silent: true);
-                The.Game.PlayerReputation.Modify("SultanCult3", -200, Silent: true);
-                The.Game.PlayerReputation.Modify("SultanCult4", -200, Silent: true);
-                The.Game.PlayerReputation.Modify("SultanCult5", -200, Silent: true);
+                AdjustStartingFactionLevels();
             }
-            //else
-            //{
-            //    var Part = The.Player.GetPart<MODSurvivalModePart>();
-            //    Popup.Show("Welcome to {{psychalflesh|Survival Mode}}! Caves of Qud just got ... harder! " + Part.MuadDib);
-            //}
         }
     }
 
+    /// <summary>
+    /// Patches parts into objects in "already in progress saves" that might not have gotten them from our XML merges
+    /// </summary>
+    public class MODSurvivalModePatcher : IPart
+    {
+        public override bool WantEvent(int ID, int cascade)
+        {
+            return
+                base.WantEvent(ID, cascade)
+                ;
+        }
+    }
 
+    /// <summary>
+    /// Welcome message, one time ever.
+    /// </summary>
     public class MODSurvivalModePopup : IPart
     {
         public override bool WantEvent(int ID, int cascade)
@@ -289,7 +317,9 @@ namespace XRL.World
                 "* Domination has range limits, and permanent body-swapping increases Psychic Glimmer\n" +
                 "* Precognition works, but returning to the start of your vision increases Psychic Glimmer\n" +
                 "* Identifying artifacts is much trickier\n" +
-                "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n",
+                "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n" +
+                "* Force fields are no longer enough to allow you to use recoilers near enemies.\n" +
+                "* Force fields draw more battery power, and you can't fire through them.\n",
                 Title: "{{psychalflesh|Survival Mode 1.0}}"
             );
 
@@ -311,7 +341,6 @@ namespace XRL.World
             if (Game != null)
             {
                 Game.RequireSystem<MODSurvivalModeSystem>().Startup();
-                The.Player.RequirePart<MODSurvivalModePart>();
             }
         }
     }

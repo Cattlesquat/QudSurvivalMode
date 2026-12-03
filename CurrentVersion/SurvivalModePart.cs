@@ -34,7 +34,9 @@ namespace XRL.World.Parts
 				|| ID == ModifyBitCostEvent.ID
                 || ID == TinkeringModifyRechargeCostEvent.ID
 				|| ID == AfterPrecognitionRestoreEvent.ID
-                || ID == GetPsychicGlimmerEvent.ID;
+                || ID == GetPsychicGlimmerEvent.ID
+                || ID == AfterForcefieldCreatedEvent.ID
+				|| ID == GetHostilesNearbyForRecoilerEvent.ID;
 		}
 		
 		/// <summary>
@@ -223,6 +225,25 @@ namespace XRL.World.Parts
 			}
 			return base.HandleEvent(E);
 		}
+
+		public override bool HandleEvent(AfterForcefieldCreatedEvent E)
+        {
+			if ((E.Forcefield != null) && (E.Creator != null) && (E.Creator.IsPlayer() || E.Creator.IsPlayerLed())) {
+				foreach (var Object in E.Forcefield.Values) {
+					var Field = Object.GetPart<Forcefield>();
+					if (Field != null) {
+						Field.RejectOwner = true; // You can't shoot through your own force fields (unless you can shoot through all force fields)
+					}  
+				}
+			}
+			return base.HandleEvent(E);
+        }
+
+		public override bool HandleEvent(GetHostilesNearbyForRecoilerEvent E)
+        {
+            E.Hostiles = E.Actor.AreHostilesNearby(true); // Your force field isn't enough to let you recoil away
+			return base.HandleEvent(E);
+        }
 	}
 
     /* ... doing this in SurvivalModeSystem now

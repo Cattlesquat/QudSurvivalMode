@@ -3,4 +3,7 @@
 	<object Name="Creature" Load="Merge">
 		<part Name="MODNoClonedMerchants"/>
 	</object>
+	<object Name="Force Bracelet" Load="Merge">
+		<part Name="MODForceBraceletPowerDraw"/>
+	</object>
 </objects>
