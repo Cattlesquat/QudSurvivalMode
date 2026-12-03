@@ -12,7 +12,7 @@ using XRL.World.Parts;
 namespace OldVersions
 {
     [HasCallAfterGameLoaded]
-    public class OldVersions : IPlayerPart
+    public class SurvivalModeOldVersions : IPlayerPart
     {
         public static readonly string MOD_NAME = "{{psychalflesh|Survival Mode}}";
 
@@ -24,7 +24,7 @@ namespace OldVersions
 	}
 
     [PlayerMutator]
-    public class MyPlayerMutator : IPlayerMutator
+    public class SurvivalModeMyPlayerMutator : IPlayerMutator
     {
         public static readonly string MOD_NAME = "{{psychalflesh|Survival Mode}}";
 

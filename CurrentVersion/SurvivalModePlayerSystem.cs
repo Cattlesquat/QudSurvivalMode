@@ -241,29 +241,4 @@ namespace XRL.World.Parts
 			return base.HandleEvent(E);
         }
 	}
-
-    /* ... doing this in SurvivalModeSystem now
-	[PlayerMutator]
-	public class SurvivalModePart_PlayerMutator : IPlayerMutator
-	{		
-		// Adds our part for new games
-		public void mutate(GameObject Player)
-		{
-			//The.Game.RequireSystem<MODSurvivalModeSystem>().Startup(); 
-			Player.RequirePart<SurvivalModePart>();
-		}
-	}
-	
-	[HasCallAfterGameLoaded]
-	public class SurvivalModePart_LoadGameHandler
-	{
-		[CallAfterGameLoaded]
-		public static void LoadGameCallback()
-		{
-			//The.Game.RequireSystem<MODSurvivalModeSystem>().Startup();
-			// Called whenever loading a save game -- retrofit our system into play
-			The.Player.RequirePart<SurvivalModePart>();
-		}
-	}
-    */
 }

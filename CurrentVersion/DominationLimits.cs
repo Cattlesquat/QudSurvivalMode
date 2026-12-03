@@ -149,11 +149,6 @@ namespace XRL.World.Effects
             return base.HandleEvent(E);
         }
         
-        public override void Remove(GameObject Object)
-        {
-            base.Remove(Object);
-        }
-        
         public override bool HandleEvent(EffectRemovedEvent E)
         {
             if (E.Effect is Dominated Dominated)
