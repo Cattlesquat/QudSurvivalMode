@@ -21,7 +21,14 @@ namespace XRL.World.Parts
 	[Serializable]
 	public class MODSurvivalModePlayerSystem : IPlayerSystem
 	{
-		public int MuadDib = 0;      // # times player has restored prior game state using precognition
+		/// <summary># times player has restored prior game state using precognition</summary>
+		public int MuadDib = 0;
+		
+		/// <summary># times player has dismembered a body part this round</summary>
+		public int ChopChop = 0;
+		
+		/// <summary># times player has dismembered a body part "recently"</summary>
+		public int ChopChopChop = 0;
 
 		public override void Register(XRLGame Game, IEventRegistrar Registrar) {
 			Registrar.Register(GetWaterRitualSellSecretBehaviorEvent.ID);
@@ -33,6 +40,13 @@ namespace XRL.World.Parts
 			Registrar.Register(GetPsychicGlimmerEvent.ID);
 			Registrar.Register(AfterForcefieldCreatedEvent.ID);
 			Registrar.Register(GetHostilesNearbyForRecoilerEvent.ID);
+			Registrar.Register(GetBerserkSuccessEvent.ID);
+			Registrar.Register(AfterDismemberEvent.ID);
+		}
+
+		public override void RegisterPlayer(GameObject Player, IEventRegistrar Registrar)
+		{
+			Registrar.Register(BeforeTakeActionEvent.ID); // This one seems to need to be registered like this. Some events are weird. 
 		}
 		
 		/// <summary>
@@ -240,5 +254,43 @@ namespace XRL.World.Parts
             E.Hostiles = E.Actor.AreHostilesNearby(true); // Your force field isn't enough to let you recoil away
 			return base.HandleEvent(E);
         }
+
+		public override bool HandleEvent(GetBerserkSuccessEvent E)
+		{
+			if (ChopChop + ChopChopChop > 0)
+			{
+				E.BerserkSuccess = false; // Berserk no longer auto-succeeds
+			}
+
+			if (ChopChop == 0)
+			{
+				E.Chance = Math.Max(E.Chance * 2, 100 / (ChopChopChop + 1));
+			}
+			else
+			{
+				E.Chance *= 2;
+			}
+			
+			XRL.Messages.MessageQueue.AddPlayerMessage("Chance: " + E.Chance + "   ChopChopChop: " + ChopChopChop + "   ChopChop: " + ChopChop);
+
+			return base.HandleEvent(E);
+		}
+
+		public override bool HandleEvent(AfterDismemberEvent E)
+		{
+			if ((E.Actor != null) && E.Actor.IsPlayer())
+			{
+				ChopChop++;
+				ChopChopChop++;
+			}
+			return base.HandleEvent(E);
+		}
+
+		public override bool HandleEvent(BeforeTakeActionEvent E)
+		{
+			if ((ChopChopChop > 0) && (ChopChop == 0)) ChopChopChop--;
+			ChopChop = 0;
+			return base.HandleEvent(E);
+		}
 	}
 }

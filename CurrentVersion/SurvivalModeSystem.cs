@@ -372,6 +372,7 @@ namespace XRL.World
                 "* Precognition works, but returning to the start of your vision increases Psychic Glimmer\n" +
                 "* Identifying artifacts is much trickier\n" +
                 "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n" +
+                "* Berserk much less likely to deliver multiple dismemberments on same round, somewhat less on back-to-back rounds.\n" +
                 "* Force fields are no longer enough to allow you to use recoilers near enemies.\n" +
                 "* Force fields draw more battery power, and you can't fire through them.\n",
                 Title: "{{psychalflesh|Survival Mode 1.0}}"

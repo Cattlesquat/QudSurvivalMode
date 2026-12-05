@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<skills>
+	<skill Name="Axe" Load="Merge">
+		<power Name="Berserk!" Load="Merge" Description=' Description="Activated; cooldown 100.
+You enter a blood frenzy, and for 5 rounds your chance to dismember with axe attacks is much higher. {{R|[SURVIVAL MODE rules change: on first round your first hit dismembers, after that 1-in-2, 1-in-3, etc. Additional hits on same round have 6% chance (double the normal base chance)]}}. To use Berserk, Dismember must be off cooldown, and using Berserk puts Dismember on cooldown."'/>
+	</skill>
+</skills>

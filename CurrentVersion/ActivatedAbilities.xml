@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ActivatedAbilities>
+  <ability Command="CommandAxeBerserk">
+    <description>
+      <p>You enter a blood frenzy, and for <stat Name="Duration" /> your base chance to dismember with axe attacks is much higher. {{R|[SURVIVAL MODE rules change: on first round your first hit dismembers, after that 1-in-2, 1-in-3, etc. Additional hits on same round have 6% chance (double the normal base chance)]}}</p>
+      <p>Cannot use if Dismember is on cooldown, and using Berserk puts Dismember on cooldown.</p>
+      <p>Must be wielding an axe to activate.</p>
+      <br />
+      <statline Name="Cooldown" />
+    </description>
+    <UITile Tile="Abilities/abil_berserk.bmp" Foreground="r" Detail="R" />
+    <tag Name="Skill">Axe</tag>
+  </ability>
+</ActivatedAbilities>
