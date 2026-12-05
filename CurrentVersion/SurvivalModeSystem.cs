@@ -23,7 +23,7 @@ namespace XRL.World
     /// Main GameSystem for Survival Mode
     /// </summary>
     [Serializable]
-    public class MODSurvivalModeSystem : IGameSystem
+    public partial class MODSurvivalModeSystem : IGameSystem
     {
         public bool FirstBootup = true;
 
@@ -256,12 +256,6 @@ namespace XRL.World
         
         public void Startup()
         {
-            //foreach (var recipe in TinkerData.TinkerRecipes) {
-			//	recipe.LiquidsRequired = new Dictionary<string,int>();
-            //    recipe.LiquidsRequired[LiquidID.Water] = 1;
-            //    recipe.LiquidsRequired[LiquidID.Acid]  = 30;
-            //}
-            
             if (FirstBootup)
             {
                 FirstBootup = false;
@@ -279,6 +273,8 @@ namespace XRL.World
 
                 AdjustStartingFactionLevels();
             }
+            
+            AddLiquidTinkeringCosts();
         }
     }
 
@@ -369,12 +365,11 @@ namespace XRL.World
                 "* Love Injectors render target temporarily friendly but NOT a companion\n" +
                 "* Cloned merchants don't get restocking inventories (Sorry, clone-of-Tilli)\n" +
                 "* Domination has range limits, and permanent body-swapping increases Psychic Glimmer\n" +
-                "* Precognition works, but returning to the start of your vision increases Psychic Glimmer\n" +
+                "* Precognition: returning to the start of your vision increases Psychic Glimmer\n" +
                 "* Identifying artifacts is much trickier\n" +
                 "* Base chance to get lost is higher, chance to recover lower, bonuses from wings lowered.\n" +
                 "* Berserk much less likely to deliver multiple dismemberments on same round, somewhat less on back-to-back rounds.\n" +
-                "* Force fields are no longer enough to allow you to use recoilers near enemies.\n" +
-                "* Force fields draw more battery power, and you can't fire through them.\n",
+                "* Force fields draw more battery power, don't auto-allow recoiler use, and you can't fire through them.\n",
                 Title: "{{psychalflesh|Survival Mode 1.0}}"
             );
 
