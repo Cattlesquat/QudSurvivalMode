@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ActivatedAbilities>
+<ActivatedAbilities Encoding="utf-8">
   <ability Command="CommandAxeBerserk">
     <description>
       <p>You enter a blood frenzy, and for <stat Name="Duration" /> your base chance to dismember with axe attacks is much higher. {{R|[SURVIVAL MODE rules change: on first round your first hit dismembers, after that 1-in-2, 1-in-3, etc. Additional hits on same round have 6% chance (double the normal base chance)]}}</p>

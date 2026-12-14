@@ -254,7 +254,7 @@ namespace XRL.World
             The.Game.PlayerReputation.Modify("SultanCult5", -200, Silent: true);
         }
         
-        public void Startup()
+        public override void OnAdded()
         {
             if (FirstBootup)
             {
@@ -264,11 +264,11 @@ namespace XRL.World
                 The.Game.RequireSystem<MODDominationGlimmers>();
                 The.Player?.RequirePart<MODSurvivalModePopup>();
 
-                if (XRLCore.Core.Game.Turns != 0)
+                if (The.Game.Turns != 0)
                 {
                     // If we're patching an already-in-progress game, add the patcher. If we started from turn 0,
                     // then our XML merges "took" and the patcher doesn't need to ride along for the whole game.
-                    The.Game.RequireSystem<MODSurvivalModePatcher>().Startup();
+                    The.Game.RequireSystem<MODSurvivalModePatcher>();
                 }
 
                 AdjustStartingFactionLevels();
@@ -288,7 +288,7 @@ namespace XRL.World
             Registrar.Register(ZoneActivatedEvent.ID);
         }
 
-        public void Startup()
+        public override void OnAdded()
         {
             if (The.ZoneManager != null)
             {
@@ -387,11 +387,7 @@ namespace XRL.World
         [CallStartOfGameSession]
         public static void Bootstrap()
         {
-            var Game = XRLCore.Core?.Game;
-            if (Game != null)
-            {
-                Game.RequireSystem<MODSurvivalModeSystem>().Startup();
-            }
+            The.Game.RequireSystem<MODSurvivalModeSystem>();
         }
     }
 }

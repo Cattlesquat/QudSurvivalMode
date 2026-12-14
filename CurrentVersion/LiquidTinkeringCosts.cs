@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Bee.BeeDriver;
 using HarmonyLib;
 using XRL;
 using XRL.Core;
@@ -24,14 +23,6 @@ namespace XRL.World
         /// </summary>
         public void AddLiquidTinkeringCosts()
         {
-            Messages.MessageQueue.AddPlayerMessage("*** Liquid Tinkering ***");
-            // Test run of just doing everything
-            //foreach (var recipe in TinkerData.TinkerRecipes) {
-            //	recipe.LiquidsRequired = new Dictionary<string,int>();
-            //    recipe.LiquidsRequired[LiquidID.Water] = 1;
-            //    recipe.LiquidsRequired[LiquidID.Acid]  = 30;
-            //}
-            
             // Tinkering 1 Items
             PatchRecipe("AcidGasGrenade1", LiquidID.Acid, 1);
             PatchRecipe("AcidGasGrenade2", LiquidID.Acid, 5);
@@ -60,13 +51,46 @@ namespace XRL.World
             PatchRecipe("GravityGrenade1", LiquidID.Convalessence, 1);
             PatchRecipe("GravityGrenade2", LiquidID.Convalessence, 5);
             PatchRecipe("GravityGrenade3", LiquidID.Convalessence, 10);
-            PatchRecipe("HE Missile", LiquidID.Asphalt, 1);
+            PatchRecipe("HE Missile", LiquidID.Lava, 1);
             PatchRecipe("HeatGrenade1", LiquidID.Asphalt, 1);
             PatchRecipe("HeatGrenade2", LiquidID.Asphalt, 5);
-            PatchRecipe("HeatGrenade3", LiquidID.Asphalt, 10);
+            PatchRecipe("HeatGrenade3", LiquidID.Lava, 1);
             PatchRecipe("HEGrenade1", LiquidID.Acid, 1);
             PatchRecipe("HEGrenade2", LiquidID.Acid, 5);
             PatchRecipe("HEGrenade3", LiquidID.Acid, 10);
+            PatchRecipe("Lead Slug", LiquidID.Salt, 2);
+            PatchRecipe("Lead-Acid Cell", LiquidID.Salt, 10);
+            //PatchRecipe("Magnetized Boots");
+            PatchRecipe("Mirrorshades", LiquidID.Gel, 2);
+            PatchRecipe("Nanopneumatic Jackhammer", LiquidID.Oil, 20);
+            PatchRecipe("Night-vision Goggles", LiquidID.Acid, 10);
+            PatchRecipe("NormalityGasGrenade1", LiquidID.ProteanGunk, 1);
+            PatchRecipe("NormalityGasGrenade2", LiquidID.ProteanGunk, 5);
+            PatchRecipe("NormalityGasGrenade3", LiquidID.ProteanGunk, 10);
+            PatchRecipe("PhaseGrenade1", LiquidID.ProteanGunk, 1);
+            //PatchRecipe("PhaseGrenade2", LiquidID.ProteanGunk, 5);
+            //PatchRecipe("PhaseGrenade3", LiquidID.ProteanGunk, 10);
+            PatchRecipe("PoisonGasGrenade1", LiquidID.Putrescence, 1);
+            PatchRecipe("PoisonGasGrenade2", LiquidID.Putrescence, 5);
+            PatchRecipe("PoisonGasGrenade3", LiquidID.Putrescence, 10);
+            PatchRecipe("Semi-Automatic Pistol", LiquidID.Oil, 10);
+            PatchRecipe("Shotgun Shell", LiquidID.Salt, 10);
+            PatchRecipe("SleepGasGrenade1", LiquidID.Gel, 1);
+            PatchRecipe("SleepGasGrenade2", LiquidID.Gel, 5);
+            PatchRecipe("SleepGasGrenade3", LiquidID.Gel, 10);
+            PatchRecipe("Solar Cell", LiquidID.Salt, 10);
+            PatchRecipe("StasisGrenade1", LiquidID.WarmStatic, 1);
+            PatchRecipe("StasisGrenade2", LiquidID.WarmStatic, 1);
+            PatchRecipe("StasisGrenade3", LiquidID.WarmStatic, 1);
+            PatchRecipe("Stun Rod", LiquidID.Acid, 10);
+            PatchRecipe("StunGasGrenade1", LiquidID.Slime, 1);
+            PatchRecipe("StunGasGrenade2", LiquidID.Slime, 5);
+            PatchRecipe("StunGasGrenade3", LiquidID.Slime, 10);
+            PatchRecipe("SunderGrenade1", LiquidID.Goo, 1);
+            PatchRecipe("SunderGrenade2", LiquidID.Goo, 5);
+            PatchRecipe("SunderGrenade3", LiquidID.Goo, 10);
+            //PatchRecipe("TimeDilationGrenade1", LiquidID.);
+            
             
             
 
@@ -136,7 +160,7 @@ namespace XRL.World
             var Recipe = FindRecipeByBlueprint(Blueprint);
             if (Recipe == null)
             {
-                Messages.MessageQueue.AddPlayerMessage($"{{R|[SURVIVAL MODE]] No recipe found for: {Blueprint}}}");
+                Messages.MessageQueue.AddPlayerMessage($"{{{{R|[SURVIVAL MODE]] No recipe found for: {Blueprint}}}}}");
             }
 
             if (Recipe.LiquidsRequired == null)
